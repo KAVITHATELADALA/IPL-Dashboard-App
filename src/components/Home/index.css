@@ -1,0 +1,26 @@
+/* Write your CSS here */
+.home-container {
+  background-color: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+
+  background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-lg-bg.png');
+  background-size: cover;
+}
+
+@media (max-width: 576px) {
+  .home-container {
+    background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-sm-bg.png');
+  }
+}
+
+.heading {
+  color: white;
+  text-align: center;
+}
+
+.teams-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}

@@ -1,0 +1,17 @@
+/* Write your CSS here */
+.team-card {
+  list-style: none;
+  background-color: #1e293b;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.team-logo {
+  width: 80px;
+}
+
+.link {
+  text-decoration: none;
+  color: white;
+}
