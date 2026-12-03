@@ -1,26 +1,83 @@
-/* Write your CSS here */
 .home-container {
-  background-color: #0f172a;
   min-height: 100vh;
-  padding: 20px;
-
-  background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-lg-bg.png');
-  background-size: cover;
+  padding: 30px;
+  background-image: linear-gradient(to bottom, #a4261d, #1e293b);
+  color: #ffffff;
 }
 
-@media (max-width: 576px) {
-  .home-container {
-    background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-sm-bg.png');
-  }
+.ipl-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
-.heading {
-  color: white;
-  text-align: center;
+.ipl-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
 }
 
 .teams-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 20px;
+  padding: 0;
+  list-style-type: none;
+}
+
+.team-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 220px;
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  background-color: #ffffff33;
+}
+
+.team-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.team-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.team-link p {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1e293b;
+}
+
+@media screen and (max-width: 576px) {
+  .home-container {
+    padding: 15px;
+  }
+
+  .team-card {
+    width: 100%;
+  }
+
+  .ipl-logo-container h1 {
+    font-size: 23px;
+  }
 }

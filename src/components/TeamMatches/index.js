@@ -1,8 +1,10 @@
-// Write your code here
 import {Component} from 'react'
-import Loader from 'react-loader-spinner'
+import {Oval} from 'react-loader-spinner'
+import {PieChart, Pie, Cell, Legend} from 'recharts'
 
 import './index.css'
+
+const COLORS = ['#18ed66', '#e31a1a', '#f7c948']
 
 class TeamMatches extends Component {
   state = {
@@ -23,95 +25,189 @@ class TeamMatches extends Component {
     const response = await fetch(`https://apis.ccbp.in/ipl/${id}`)
     const data = await response.json()
 
-    const latest = data.latest_match_details
-
-    const updatedLatest = {
-      umpires: latest.umpires,
-      result: latest.result,
-      date: latest.date,
-      venue: latest.venue,
-      competingTeam: latest.competing_team,
-      competingTeamLogo: latest.competing_team_logo,
-      firstInnings: latest.first_innings,
-      secondInnings: latest.second_innings,
-      manOfTheMatch: latest.man_of_the_match,
-    }
-
-    const updatedRecent = data.recent_matches.map(each => ({
-      id: each.id,
-      competingTeam: each.competing_team,
-      competingTeamLogo: each.competing_team_logo,
-      result: each.result,
-      matchStatus: each.match_status,
-      date: each.date,
-    }))
+    const latestMatch = data.latest_match_details
 
     this.setState({
       teamBannerUrl: data.team_banner_url,
-      latestMatchDetails: updatedLatest,
-      recentMatches: updatedRecent,
+      latestMatchDetails: {
+        competingTeam: latestMatch.competing_team,
+        competingTeamLogo: latestMatch.competing_team_logo,
+        date: latestMatch.date,
+        firstInnings: latestMatch.first_innings,
+        manOfTheMatch: latestMatch.man_of_the_match,
+        matchStatus: latestMatch.match_status,
+        result: latestMatch.result,
+        secondInnings: latestMatch.second_innings,
+        umpires: latestMatch.umpires,
+        venue: latestMatch.venue,
+      },
+      recentMatches: data.recent_matches,
       isLoading: false,
     })
   }
 
-  render() {
-    const {isLoading, teamBannerUrl, latestMatchDetails, recentMatches} =
-      this.state
+  getMatchStatistics = () => {
+    const {recentMatches} = this.state
 
-    if (isLoading) {
-      return (
-        <div testid="loader">
-          <Loader type="Oval" color="#ffffff" />
-        </div>
-      )
-    }
+    const won = recentMatches.filter(each => each.match_status === 'Won').length
+
+    const lost = recentMatches.filter(
+      each => each.match_status === 'Lost',
+    ).length
+
+    return [
+      {count: won, language: 'Won'},
+      {count: lost, language: 'Lost'},
+    ]
+  }
+
+  renderLoader = () => (
+    <div className="loader-container" testid="loader">
+      <Oval color="#ffffff" height={50} width={50} />
+    </div>
+  )
+
+  renderLatestMatch = () => {
+    const {latestMatchDetails} = this.state
 
     const {
-      umpires,
-      result,
-      date,
-      venue,
       competingTeam,
       competingTeamLogo,
+      date,
       firstInnings,
-      secondInnings,
       manOfTheMatch,
+      matchStatus,
+      result,
+      secondInnings,
+      umpires,
+      venue,
     } = latestMatchDetails
 
     return (
-      <div>
-        <img src={teamBannerUrl} alt="team banner" />
+      <div className="latest-match-container">
+        <h1 className="latest-match-heading">Latest Match</h1>
 
-        {/* Latest Match */}
-        <div>
-          <h1>Latest Matches</h1>
+        <div className="latest-match-card">
+          <div className="latest-match-details">
+            <div>
+              <p>{competingTeam}</p>
+              <p>{date}</p>
+              <p>{venue}</p>
+              <p>{result}</p>
+            </div>
 
-          <img src={competingTeamLogo} alt={`latest match ${competingTeam}`} />
+            <img
+              src={competingTeamLogo}
+              alt={`latest match ${competingTeam}`}
+              className="competing-team-logo"
+            />
+          </div>
 
-          <p>{competingTeam}</p>
-          <p>{date}</p>
-          <p>{venue}</p>
-          <p>{result}</p>
-          <p>{umpires}</p>
-          <p>{firstInnings}</p>
-          <p>{secondInnings}</p>
-          <p>{manOfTheMatch}</p>
+          <hr className="separator" />
+
+          <div className="match-details">
+            <p className="match-label">First Innings</p>
+            <p>{firstInnings}</p>
+
+            <p className="match-label">Second Innings</p>
+            <p>{secondInnings}</p>
+
+            <p className="match-label">Man Of The Match</p>
+            <p>{manOfTheMatch}</p>
+
+            <p className="match-label">Umpires</p>
+            <p>{umpires}</p>
+
+            <p className="match-label">Match Status</p>
+            <p>{matchStatus}</p>
+          </div>
         </div>
+      </div>
+    )
+  }
 
-        {/* Recent Matches */}
-        <ul>
-          {recentMatches.map(each => (
-            <li key={each.id}>
-              <img
-                src={each.competingTeamLogo}
-                alt={`competing team ${each.competingTeam}`}
-              />
-              <p>{each.competingTeam}</p>
-              <p>{each.result}</p>
-              <p>{each.matchStatus}</p>
-            </li>
-          ))}
+  renderMatchStatistics = () => {
+    const statistics = this.getMatchStatistics()
+
+    return (
+      <div className="statistics-container">
+        <h1 className="statistics-heading">Match Statistics</h1>
+
+        <PieChart width={500} height={300}>
+          <Pie
+            data={statistics}
+            cx="50%"
+            cy="50%"
+            outerRadius={100}
+            dataKey="count"
+            nameKey="language"
+          >
+            {statistics.map((each, index) => (
+              <Cell key={each.language} fill={COLORS[index]} />
+            ))}
+          </Pie>
+          <Legend />
+        </PieChart>
+      </div>
+    )
+  }
+
+  renderRecentMatchCard = each => (
+    <li className="recent-match-item" key={each.id}>
+      <img
+        src={each.competing_team_logo}
+        alt={`competing team ${each.competing_team}`}
+        className="recent-team-logo"
+      />
+
+      <p>{each.competing_team}</p>
+      <p>{each.result}</p>
+      <p>{each.match_status}</p>
+    </li>
+  )
+
+  renderRecentMatches = () => {
+    const {recentMatches} = this.state
+
+    return (
+      <div className="recent-matches-container">
+        <h1 className="recent-matches-heading">Recent Matches</h1>
+
+        <ul className="recent-matches-list">
+          {recentMatches.map(each => this.renderRecentMatchCard(each))}
         </ul>
+      </div>
+    )
+  }
+
+  renderTeamMatches = () => {
+    const {teamBannerUrl} = this.state
+
+    return (
+      <div className="team-matches-container">
+        <button
+          type="button"
+          className="back-button"
+          onClick={() => this.props.history.push('/')}
+        >
+          Back
+        </button>
+
+        <img src={teamBannerUrl} alt="team banner" className="team-banner" />
+
+        {this.renderLatestMatch()}
+        {this.renderMatchStatistics()}
+        {this.renderRecentMatches()}
+      </div>
+    )
+  }
+
+  render() {
+    const {isLoading} = this.state
+
+    return (
+      <div className="team-matches-bg">
+        {isLoading ? this.renderLoader() : this.renderTeamMatches()}
       </div>
     )
   }

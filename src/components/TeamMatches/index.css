@@ -1,6 +1,93 @@
-/* Write your CSS here */
-.team-matches-container {
-  background-color: #0f172a;
+
+.team-matches-bg {
   min-height: 100vh;
+  background-color: #1e293b;
+  padding: 30px 20px;
+  color: #ffffff;
+  font-family: 'Bree Serif', serif;
+}
+
+.loader-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-matches-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.back-button {
+  padding: 8px 18px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.team-banner {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.latest-match-card,
+.statistics-container,
+.recent-match-item {
+  background-color: #0f172a;
+  border-radius: 12px;
   padding: 20px;
+}
+
+.latest-match-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.competing-team-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.separator {
+  width: 100%;
+  border: 1px solid #475569;
+}
+
+.statistics-container,
+.recent-matches-container {
+  margin-top: 25px;
+}
+
+.statistics-heading,
+.latest-match-heading,
+.recent-matches-heading {
+  font-size: 24px;
+}
+
+.recent-matches-list {
+  list-style-type: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.recent-match-item {
+  text-align: center;
+}
+
+.recent-team-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+@media screen and (max-width: 576px) {
+  .recent-matches-list {
+    grid-template-columns: 1fr;
+  }
 }
